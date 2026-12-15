@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- lang="fr" : indique la langue aux lecteurs d'écran pour une bonne prononciation (RGAA 8.3) -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Indispensable pour le mobile-first : la page prend la largeur réelle de l'écran -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titre de page pertinent (RGAA 8.5 et 8.6) -->
+  <title>Accueil – Prototype de bandeau « Chiffres clés »</title>
+  <meta name="description" content="Prototype pédagogique d'un bandeau de chiffres clés accessible et responsive, intégré dans une page d'accueil fictive.">
+  <!-- Pas de favicon pour ce prototype : « data:, » évite une erreur 404 dans la console -->
+  <link rel="icon" href="data:,">
+  <!-- Ajoute la classe « js » sur <html> AVANT l'affichage : le CSS peut replier les détails
+       dès le départ, sans « saut » de mise en page quand main.js s'exécute (score CLS de Lighthouse) -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer : le script s'exécute après la lecture du HTML, sans bloquer l'affichage -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : 1er élément focusable, il permet de sauter l'en-tête au clavier (RGAA 12.7) -->
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE DE PAGE (contexte fictif) ===================== -->
+  <header class="entete">
+    <!-- Mention obligatoire : ce n'est pas le site officiel -->
+    <p class="mention">Prototype pédagogique non officiel – BUT MMI, ressource R3.12</p>
+
+    <div class="entete__barre">
+      <!-- Nom en texte, pas de logo (contrainte du sujet) -->
+      <p class="entete__nom">Insee <span class="entete__slogan">prototype</span></p>
+
+      <!-- role="search" : crée une région « recherche » repérable par les lecteurs d'écran -->
+      <form class="recherche" role="search" action="#">
+        <!-- Étiquette reliée au champ par for / id (RGAA 11.1). Le placeholder seul ne suffit pas :
+             il disparaît à la saisie et n'est pas toujours lu -->
+
+        <label class="visually-hidden" for="recherche-champ">Rechercher sur le site</label>
+        <input class="recherche__champ" id="recherche-champ" type="search" placeholder="Rechercher">
+        <button class="recherche__bouton" type="submit">OK</button>
+      </form>
+    </div>
+
+    <!-- aria-label : distingue cette navigation d'autres éventuelles -->
+    <nav class="nav" aria-label="Menu principal">
+      <ul class="nav__liste">
+        <li><a href="#chiffres-titre">Chiffres clés</a></li>
+        <li><a href="#publications-titre">Publications</a></li>
+        <li><a href="#pied">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- Titre de niveau 1 de la page, masqué visuellement car l'en-tête suffit aux voyants -->
+    <h1 class="visually-hidden">Accueil</h1>
+
+    <p class="intro">
+      L'institut collecte, produit, analyse et diffuse des informations sur l'économie
+      et la société françaises.
+    </p>
+
+    <!-- ===================== LE COMPOSANT : BANDEAU CHIFFRES CLÉS ===================== -->
+    <!-- aria-labelledby relie la section à son titre : elle devient une région nommée -->
+    <section class="bandeau" aria-labelledby="chiffres-titre">
+      <div class="bandeau__conteneur">
+
+        <h2 id="chiffres-titre" class="bandeau__titre">Chiffres clés</h2>
+
+        <!-- Une liste, car ce sont 4 éléments de même nature : le lecteur d'écran annonce « liste, 4 éléments » -->
+        <ul class="chiffres">
+
+          <!-- ===== Carte 1 : Population ===== -->
+          <li class="chiffre">
+            <h3 class="chiffre__libelle">Population</h3>
+            <!-- Unité en toutes lettres : plus de « M » en exposant, ambigu à l'oral -->
+            <p class="chiffre__valeur">69,08 <span class="chiffre__unite">millions</span></p>
+            <!-- Période courte, toujours visible : on sait de quand date le chiffre -->
+            <p class="chiffre__periode">Au 1<sup>er</sup> janvier 2026</p>
+
+            <!-- Détails : visibles sans JS, repliés par main.js si JS est actif -->
+            <div class="chiffre__details" id="details-population">
+              <p class="chiffre__source">Source : Insee, estimations de population</p>
+              <table class="tableau">
+                <caption>Population au 1<sup>er</sup> janvier, en millions (valeurs de démonstration)</caption>
+                <thead>
+                  <tr><th scope="col">Année</th><th scope="col">Population</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2023</th><td>68,37</td></tr>
+                  <tr><th scope="row">2024</th><td>68,62</td></tr>
+                  <tr><th scope="row">2025</th><td>68,85</td></tr>
+                  <tr><th scope="row">2026</th><td>69,08</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+
+          <!-- ===== Carte 2 : Inflation ===== -->
+          <!-- Modificateur BEM « --hausse » : change seulement le style, l'info est déjà dans le texte (+) -->
+          <li class="chiffre chiffre--hausse">
+            <h3 class="chiffre__libelle">Inflation</h3>
+            <p class="chiffre__valeur">+2,9 <span class="chiffre__unite">%</span></p>
+            <p class="chiffre__periode">Sur un an, novembre 2026</p>
+
+            <div class="chiffre__details" id="details-inflation">
+              <p class="chiffre__source">Source : Insee, indice des prix à la consommation (estimation provisoire)</p>
+              <table class="tableau">
+                <caption>Inflation sur un an, en % (valeurs de démonstration)</caption>
+                <thead>
+                  <tr><th scope="col">Mois</th><th scope="col">Évolution</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Août</th><td>+2,4</td></tr>
+                  <tr><th scope="row">Septembre</th><td>+2,6</td></tr>
+                  <tr><th scope="row">Octobre</th><td>+2,7</td></tr>
+                  <tr><th scope="row">Novembre</th><td>+2,9</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+
+          <!-- ===== Carte 3 : Chômage ===== -->
+          <li class="chiffre">
+            <h3 class="chiffre__libelle">Chômage</h3>
+            <p class="chiffre__valeur">8,2 <span class="chiffre__unite">%</span></p>
+            <p class="chiffre__periode">3<sup>e</sup> trimestre 2026</p>
+
+            <div class="chiffre__details" id="details-chomage">
+              <p class="chiffre__source">Source : Insee, enquête Emploi (taux au sens du BIT)</p>
+              <table class="tableau">
+                <caption>Taux de chômage par trimestre, en % (valeurs de démonstration)</caption>
+                <thead>
+                  <tr><th scope="col">Trimestre</th><th scope="col">Taux</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">T4 2025</th><td>7,7</td></tr>
+                  <tr><th scope="row">T1 2026</th><td>7,9</td></tr>
+                  <tr><th scope="row">T2 2026</th><td>8,0</td></tr>
+                  <tr><th scope="row">T3 2026</th><td>8,2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+
+          <!-- ===== Carte 4 : Croissance ===== -->
+          <li class="chiffre chiffre--baisse">
+            <h3 class="chiffre__libelle">Croissance</h3>
+            <!-- « − » (signe moins U+2212) est plus lisible que le tiret « - » -->
+            <p class="chiffre__valeur">−0,2 <span class="chiffre__unite">%</span></p>
+            <p class="chiffre__periode">PIB, 3<sup>e</sup> trimestre 2026</p>
+
+            <div class="chiffre__details" id="details-croissance">
+              <p class="chiffre__source">Source : Insee, comptes nationaux (évolution par rapport au trimestre précédent)</p>
+              <table class="tableau">
+                <caption>Évolution trimestrielle du PIB, en % (valeurs de démonstration)</caption>
+                <thead>
+                  <tr><th scope="col">Trimestre</th><th scope="col">Évolution</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">T4 2025</th><td>+0,2</td></tr>
+                  <tr><th scope="row">T1 2026</th><td>+0,1</td></tr>
+                  <tr><th scope="row">T2 2026</th><td>0,0</td></tr>
+                  <tr><th scope="row">T3 2026</th><td>−0,2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+    <!-- ===================== FIN DU COMPOSANT ===================== -->
+
+    <!-- ===================== SUITE DE LA PAGE (contexte fictif) ===================== -->
+    <section class="publications" aria-labelledby="publications-titre">
+      <h2 id="publications-titre" class="section-titre">Dernières publications</h2>
+
+      <ul class="publications__liste">
+        <!-- <article> : chaque publication est un contenu autonome -->
+        <li>
+          <article class="publication">
+            <!-- <time datetime> : date lisible par les humains ET par les machines -->
+            <p class="publication__date"><time datetime="2026-11-27">27 novembre 2026</time></p>
+            <h3 class="publication__titre">Décès mensuels en octobre 2026</h3>
+          </article>
+        </li>
+        <li>
+          <article class="publication">
+            <p class="publication__date"><time datetime="2026-11-27">27 novembre 2026</time> · Informations rapides</p>
+            <h3 class="publication__titre">Au troisième trimestre 2026, l'emploi salarié est stable sur le trimestre</h3>
+          </article>
+        </li>
+        <li>
+          <article class="publication">
+            <p class="publication__date"><time datetime="2026-11-27">27 novembre 2026</time> · Informations rapides</p>
+            <h3 class="publication__titre">En novembre 2026, les prix à la consommation augmenteraient de 2,9 % sur un an</h3>
+          </article>
+        </li>
+        <li>
+          <article class="publication">
+            <p class="publication__date"><time datetime="2026-11-27">27 novembre 2026</time> · Informations rapides</p>
+            <h3 class="publication__titre">Au troisième trimestre 2026, le PIB recule de 0,2 %</h3>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied" id="pied">
+    <p>Prototype réalisé dans le cadre du BUT MMI – contenu fictif, non officiel.</p>
+  </footer>
+
+</body>
+</html>

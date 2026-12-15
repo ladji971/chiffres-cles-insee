@@ -1,0 +1,498 @@
+/* =========================================================
+   Bandeau « Chiffres clés » + page d'exemple – feuille de style
+   Approche MOBILE-FIRST : les styles de base visent le petit
+   écran, les @media (min-width) ajoutent la mise en page large.
+   Les parties 3 à 6 concernent le COMPOSANT ; la partie 7 ne sert
+   qu'à la page d'exemple autour.
+   ========================================================= */
+
+/* ---------- 1. Variables (design tokens) ----------
+   Toute la charte est ici : pour porter le composant sur un
+   autre site, on ne change que ces valeurs. */
+:root {
+  --couleur-fond-page: #f5f5f5;
+  --couleur-texte: #1e1e1e;
+  --couleur-texte-gris: #4a4a4a;
+  --couleur-lien: #0b2f63;
+  --couleur-bandeau: #0b2f63;        /* bleu foncé proche de l'univers Insee */
+  --couleur-carte: #143f7c;          /* bleu un peu plus clair pour détacher les cartes */
+  --couleur-accent: #ffd24d;         /* jaune des libellés */
+  --couleur-texte-clair: #ffffff;
+  --couleur-texte-doux: #dbe4f3;     /* texte secondaire, contraste > 4.5:1 sur le bleu */
+
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Espacements : une échelle unique pour garder un rythme régulier */
+  --espace-xs: 0.25rem;
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 1.5rem;
+  --espace-xl: 2.5rem;
+
+  --rayon: 0.5rem;
+  --largeur-max: 72rem;
+}
+
+/* ---------- 2. Base ---------- */
+
+/* border-box : le padding est compris dans la largeur → pas de débordement horizontal */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  /* Tailles en rem : elles suivent le réglage de taille de texte du navigateur (RGAA 10.4) */
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond-page);
+}
+
+/* Masque visuellement mais reste lu par les lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus clavier très visible, uniquement quand on navigue au clavier (RGAA 10.7) */
+:focus-visible {
+  outline: 3px solid var(--couleur-lien);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Bandeau (le composant) ---------- */
+.bandeau {
+  /* Mobile : marges réduites pour que le bandeau prenne peu de hauteur */
+  padding: var(--espace-m);
+  color: var(--couleur-texte-clair);
+  background-color: var(--couleur-bandeau);
+}
+
+.bandeau__conteneur {
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+}
+
+.bandeau__titre {
+  margin: 0 0 var(--espace-s);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+/* Sur fond bleu, le contour de focus passe en jaune pour rester visible */
+.bandeau :focus-visible {
+  outline-color: var(--couleur-accent);
+}
+
+/* ---------- 4. Grille des chiffres ----------
+   Mobile : grille 2 × 2 serrée → les 4 chiffres tiennent
+   dans environ un tiers d'écran, et aucun n'est caché. */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 5. Carte « chiffre » (nommage BEM) ---------- */
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espace-s) var(--espace-s) var(--espace-s) var(--espace-m);
+  border-radius: var(--rayon);
+  background-color: var(--couleur-carte);
+}
+
+/* Quand une carte est dépliée, elle prend toute la largeur pour que le tableau
+   reste lisible. :has() = « la carte qui CONTIENT un bouton ouvert ». */
+.chiffre:has([aria-expanded="true"]) {
+  grid-column: 1 / -1;
+}
+
+.chiffre__libelle {
+  /* order : visuellement le libellé passe sous la valeur (comme sur l'original),
+     mais dans le HTML il reste avant : l'ordre de lecture reste logique.
+     Ne jamais faire ça avec des éléments focusables. */
+  order: 2;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--couleur-accent);
+}
+
+.chiffre__valeur {
+  order: 1;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  /* Chiffres à chasse fixe : les valeurs s'alignent proprement */
+  font-variant-numeric: tabular-nums;
+}
+
+.chiffre__unite {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.chiffre__periode {
+  order: 3;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--couleur-texte-doux);
+}
+
+/* Variantes : flèche DÉCORATIVE en plus du signe + / − déjà présent dans le texte.
+   L'information ne repose jamais sur la couleur ou l'icône seule (RGAA 3.1).
+   Syntaxe « contenu / texte alternatif » : "" vide = ignorée par les lecteurs d'écran.
+   La 1re ligne sert de repli aux navigateurs plus anciens. */
+.chiffre--hausse .chiffre__valeur::after {
+  content: " ↗";
+  content: " ↗" / "";
+  font-size: 1.25rem;
+  color: var(--couleur-accent);
+}
+
+.chiffre--baisse .chiffre__valeur::after {
+  content: " ↘";
+  content: " ↘" / "";
+  font-size: 1.25rem;
+  color: var(--couleur-accent);
+}
+
+/* ---------- 6. Bouton « Détails » (créé par main.js) et tableau ---------- */
+.chiffre__bouton {
+  order: 4;
+  align-self: flex-start;
+  /* Zone cliquable de 44 px de haut (WCAG 2.5.5), même si le bouton paraît petit */
+  min-height: 2.75rem;
+  margin-top: var(--espace-xs);
+  /* padding gauche à 0 : le texte s'aligne sur le reste de la carte */
+  padding: 0 var(--espace-s) 0 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--couleur-texte-clair);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.chiffre__bouton:hover {
+  color: var(--couleur-accent);
+}
+
+/* Chevron décoratif qui pivote selon l'état ouvert / fermé */
+.chiffre__bouton::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: var(--espace-s);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+/* Le style s'appuie sur l'attribut ARIA : état visuel et état annoncé restent synchronisés */
+.chiffre__bouton[aria-expanded="true"]::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+/* Si JS est actif (classe « js » posée dans le <head>), les détails sont repliés
+   dès le 1er affichage. Ils réapparaissent quand le bouton juste avant est ouvert. */
+.js .chiffre__details {
+  display: none;
+}
+
+.js .chiffre__bouton[aria-expanded="true"] + .chiffre__details {
+  display: block;
+}
+
+/* On réserve la place du bouton (créé par JS) pour éviter un décalage à son arrivée */
+.js .chiffre__periode {
+  margin-bottom: calc(2.75rem + var(--espace-xs));
+}
+
+.js .chiffre__periode:has(+ .chiffre__bouton) {
+  margin-bottom: 0;
+}
+
+.chiffre__details {
+  order: 5;
+  /* Si le tableau est trop large, c'est LUI qui défile, pas toute la page */
+  overflow-x: auto;
+}
+
+.chiffre__source {
+  margin: 0 0 var(--espace-s);
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--couleur-texte-doux);
+}
+
+.tableau {
+  width: 100%;
+  margin-bottom: var(--espace-s);
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau caption {
+  margin-bottom: var(--espace-xs);
+  text-align: left;
+  font-weight: 600;
+}
+
+.tableau th,
+.tableau td {
+  padding: var(--espace-xs) var(--espace-s);
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  text-align: left;
+}
+
+/* Nombres alignés à droite pour être comparés facilement */
+.tableau td,
+.tableau thead th:last-child {
+  text-align: right;
+}
+
+.tableau thead th {
+  color: var(--couleur-accent);
+}
+
+/* ---------- 7. Page d'exemple autour du composant ---------- */
+
+/* Lien d'évitement : caché hors écran, il apparaît quand il reçoit le focus clavier */
+.evitement {
+  position: absolute;
+  top: -10rem;
+  left: var(--espace-s);
+  z-index: 10;
+  padding: var(--espace-s) var(--espace-m);
+  color: var(--couleur-texte-clair);
+  background-color: var(--couleur-lien);
+}
+
+.evitement:focus {
+  top: var(--espace-s);
+}
+
+.mention {
+  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  font-size: 0.75rem;
+  text-align: center;
+  background-color: #e6e6e6;
+}
+
+.entete {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.entete__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding: var(--espace-s) var(--espace-m);
+}
+
+.entete__nom {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.entete__slogan {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--couleur-texte-gris);
+}
+
+.recherche {
+  display: flex;
+  /* flex: 1 1 12rem → le formulaire prend la place restante, et passe sous le nom si l'écran est étroit */
+  flex: 1 1 12rem;
+  max-width: 24rem;
+}
+
+.recherche__champ {
+  flex: 1;
+  min-width: 0; /* évite que le champ force un débordement */
+  min-height: 2.75rem;
+  padding: 0 var(--espace-s);
+  font: inherit;
+  border: 1px solid #767676; /* gris à 4.5:1 minimum sur blanc (RGAA 3.3 pour les bordures de champ) */
+  border-right: 0;
+  border-radius: var(--rayon) 0 0 var(--rayon);
+}
+
+.recherche__bouton {
+  min-height: 2.75rem;
+  padding: 0 var(--espace-m);
+  font: inherit;
+  font-weight: 600;
+  color: var(--couleur-texte-clair);
+  background-color: var(--couleur-lien);
+  border: 0;
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  cursor: pointer;
+}
+
+.nav__liste {
+  display: flex;
+  gap: var(--espace-m);
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--espace-m) var(--espace-s);
+  list-style: none;
+  /* Si les liens ne tiennent pas, la barre défile au lieu de casser la page */
+  overflow-x: auto;
+}
+
+.nav__liste a {
+  display: inline-block;
+  padding-block: var(--espace-xs);
+  color: var(--couleur-lien);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.intro {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--espace-m);
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--couleur-lien);
+}
+
+.publications {
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding: var(--espace-l) var(--espace-m);
+}
+
+.section-titre {
+  margin: 0 0 var(--espace-m);
+  font-size: 1.375rem;
+  color: var(--couleur-lien);
+}
+
+.publications__liste {
+  display: grid;
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publication {
+  padding-left: var(--espace-m);
+  border-left: 4px solid var(--couleur-lien);
+}
+
+.publication__date {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--couleur-texte-gris);
+}
+
+.publication__titre {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pied {
+  padding: var(--espace-l) var(--espace-m);
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--couleur-texte-clair);
+  background-color: var(--couleur-bandeau);
+}
+
+.pied p {
+  margin: 0;
+}
+
+/* Ces blocs ont leur padding À L'INTÉRIEUR de la largeur max : on ajoute 2rem
+   pour que leur contenu s'aligne exactement sur celui du bandeau */
+.entete__barre,
+.nav__liste,
+.publications {
+  max-width: calc(var(--largeur-max) + 2rem);
+}
+
+/* ---------- 8. Écrans moyens ---------- */
+@media (min-width: 48em) {
+  .bandeau {
+    padding: var(--espace-l) var(--espace-m);
+  }
+
+  .bandeau__titre {
+    font-size: 1.375rem;
+  }
+
+  .chiffre__valeur {
+    font-size: 2.25rem;
+  }
+
+  .publications__liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- 9. Grands écrans : 4 colonnes, comme l'original ---------- */
+@media (min-width: 64em) {
+  .chiffres {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--espace-m);
+    /* Les cartes gardent leur hauteur propre quand on en déplie une seule */
+    align-items: start;
+  }
+
+  .chiffre {
+    padding: var(--espace-m);
+  }
+
+  /* En 4 colonnes, la carte ouverte reste dans sa colonne */
+  .chiffre:has([aria-expanded="true"]) {
+    grid-column: auto;
+  }
+
+  .chiffre__valeur {
+    font-size: 2.5rem;
+  }
+}
+
+/* ---------- 10. Préférence « réduire les animations » ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
