@@ -7,7 +7,6 @@ Démo en ligne : https://composantsiteinsee.netlify.app/
 
 ## Contexte
 - **Entreprise** : Insee, établissement public (alternance BUT MMI).
-- **Outil** : [à compléter : CMS ou outil utilisé pour le site]
 - **Besoin identifié** : le bandeau des 4 chiffres clés de la page d'accueil (population, inflation, chômage, croissance) est la vitrine de l'institut, mais :
   1. les chiffres n'affichent **ni période ni source** ;
   2. les unités en exposant (« 69,08ᴹ ») sont **ambiguës pour les lecteurs d'écran** ;
